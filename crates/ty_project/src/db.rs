@@ -1319,7 +1319,7 @@ mod tests {
 
         fs.write_file_all(
             &dependency,
-            &source.replace("local = n", "local = (lambda: n)()"),
+            source.replace("local = n", "local = (lambda: n)()"),
         )?;
         db.apply_changes(&[ChangeEvent::file_content_changed(dependency.clone())]);
         assert!(db.check_file(client).is_empty());
